@@ -1,38 +1,159 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Conteneur principal */
+.petri-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
   display: flex;
   flex-direction: column;
+  gap: 24px;
+  font-family: sans-serif;
+  background-color: #f8fafc;
+}
+
+/* Header */
+.petri-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.petri-header h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.petri-header p {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.petri-header button {
+  border-radius: 6px;
+  padding: 6px 12px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Sections */
+.petri-section {
+  display: grid;
+  gap: 16px;
+}
+
+.petri-section-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.petri-section-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Card */
+.petri-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Lists */
+.petri-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.petri-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f9fafb;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+}
+
+/* Buttons */
+.petri-btn {
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.petri-btn-add {
+  background-color: #d1fae5;
+  border: 1px solid #34d399;
+}
+
+.petri-btn-disabled {
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Table */
+.petri-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.petri-table th, .petri-table td {
+  padding: 4px 8px;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+  font-family: monospace;
+}
+
+.petri-table tbody tr:nth-child(odd) {
+  background-color: #f9fafb;
+}
+
+/* Analyse */
+.petri-analysis span.ok {
+  color: #16a34a;
+}
+
+.petri-analysis span.violation {
+  color: #e11d48;
+}
+
+/* SVG styles */
+.petri-svg line {
+  stroke: #cbd5e1;
+  stroke-width: 2;
+}
+
+.petri-svg circle {
+  fill: #ffffff;
+  stroke: #0f172a;
+  stroke-width: 2;
+}
+
+.petri-svg text {
+  font-size: 12px;
+  fill: #334155;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-family: monospace;
+}
+
+.petri-svg rect {
+  stroke: #0f172a;
+  stroke-width: 2;
+  rx: 4;
+  cursor: pointer;
+}
+
+.petri-svg rect.active {
+  fill: #dcfce7;
+}
+
+.petri-svg rect.inactive {
+  fill: #ffffff;
 }
